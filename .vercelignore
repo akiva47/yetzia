@@ -1,0 +1,4 @@
+scrape/
+.claude/
+.DS_Store
+.git/
