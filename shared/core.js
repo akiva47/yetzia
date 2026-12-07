@@ -112,7 +112,7 @@
   const random = (f = {}) => { const L = filter(f).filter(p => p.k !== 'shorts'); return L[Math.floor(Math.random() * L.length)]; };
 
   /* ---------- pricing (add-on prices from the source catalogue) ---------- */
-  const PRICE = { print: 9.9, size3xl: 4.9, patch: 4.9, player: 20, longSleeve: 15, shorts: 30, shipping: 14.9, freeShipFrom: 2 };
+  const { PRICE, GIFTS, COUPONS, linePrice } = window.KG_PRICING; // shared/pricing.js: the order server uses the same file
   const SIZES = { men: ['S', 'M', 'L', 'XL', 'XXL', '3XL'], women: ['S', 'M', 'L', 'XL'], kids: ['16', '18', '20', '22', '24', '26', '28'] };
   // Kids sizes by age (16 = age 3–4 … 28 = age 12–13)
   const KID_AGE = { 16: '3–4', 18: '4–5', 20: '5–6', 22: '6–8', 24: '8–10', 26: '10–12', 28: '12–13' };
@@ -120,17 +120,6 @@
   // Add-ons offered only on adult men's match shirts
   const addons = p => ({ player: !!p.pl && p.a === 'men', long: p.a === 'men' && ['home', 'away', 'third', 'fourth', 'special', 'gk'].includes(p.k), shorts: p.a === 'men' && ['home', 'away', 'third', 'fourth', 'special'].includes(p.k), print: !['shorts', 'tracksuit', 'training'].includes(p.k) });
   const sizesFor = (p, opt = {}) => (SIZES[p.a] || SIZES.men).filter(s => !(opt.version === 'player' && s === '3XL'));
-
-  function linePrice(p, o = {}) {
-    let v = p.p;
-    if (o.size === '3XL') v += PRICE.size3xl;
-    if (o.print && (o.print.name || o.print.number)) v += PRICE.print;
-    if (o.version === 'player') v += PRICE.player;
-    if (o.long) v += PRICE.longSleeve;
-    if (o.shorts) v += PRICE.shorts;
-    v += (o.patches || []).length * PRICE.patch;
-    return Math.round(v * 10) / 10;
-  }
 
   /* ---------- cart / wishlist / recent ---------- */
   const listeners = new Set();
@@ -147,14 +136,14 @@
     remove(key) { LS.set('cart', cart.items().filter(i => i.key !== key)); emit(); },
     clear() { LS.set('cart', []); emit(); },
     count: () => cart.items().reduce((s, i) => s + i.qty, 0),
-    subtotal: () => Math.round(cart.items().reduce((s, i) => s + linePrice(byId[i.id], i.opt) * i.qty, 0) * 10) / 10,
-    shipping: () => (cart.count() === 0 || cart.count() >= PRICE.freeShipFrom ? 0 : PRICE.shipping),
-    total: () => Math.round((cart.subtotal() + cart.shipping() - cart.discount()) * 10) / 10,
-        coupon: () => LS.get('coupon', ''),
+    quote: () => window.KG_PRICING.quote(cart.items(), id => byId[id], cart.coupon()),
+    subtotal: () => cart.quote().subtotal,
+    shipping: () => cart.quote().shipping,
+    total: () => cart.quote().total,
+    coupon: () => LS.get('coupon', ''),
     setCoupon(c) { const ok = COUPONS[c.trim().toUpperCase()]; LS.set('coupon', ok ? c.trim().toUpperCase() : ''); emit(); return !!ok; },
-    discount: () => { const c = COUPONS[cart.coupon()]; return c ? Math.round(cart.subtotal() * c * 10) / 10 : 0; },
+    discount: () => cart.quote().discount,
   };
-  const COUPONS = { YETZIA10: 0.1, FRIEND15: 0.15 };
 
   const wish = {
     list: () => LS.get('wish', []).filter(id => byId[id]),
@@ -240,7 +229,6 @@
 
   /* ---------- digital gift cards (virtual products, not in the catalogue grid) ---------- */
   const giftImg = v => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19e36b"/><stop offset="1" stop-color="#2f5bff"/></linearGradient></defs><rect width="600" height="600" fill="url(#g)"/><text x="300" y="250" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="90" fill="#fff">יציע</text><text x="300" y="370" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="110" fill="#fff">₪${v}</text><text x="300" y="450" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="40" fill="#fff" opacity=".85">כרטיס מתנה</text></svg>`);
-  const GIFTS = [100, 150, 200, 300, 500];
   GIFTS.forEach(v => { byId['gift-' + v] = { id: 'gift-' + v, n: 'כרטיס מתנה — ₪' + v, d: 'כרטיס מתנה דיגיטלי ליציע, נשלח בוואטסאפ או במייל.', p: v, im: [giftImg(v)], t: 'gift', tn: 'כרטיס מתנה', a: 'men', k: 'gift', s: '', sy: 0, pa: [], pop: 0 }; });
 
   /* ---------- accessibility (Israeli Standard 5568 style toolbar) ---------- */
@@ -278,13 +266,21 @@
     set(i, side, v) { const s = predict.get(); s[i] = s[i] || [null, null]; s[i][side] = v; LS.set('predict', s); emit(); },
   };
 
-  // shortcut: the order is saved in this browser only; it must reach the store (payment provider or WhatsApp) before launch.
-  function placeOrder(form) {
-    const id = 'KG' + Date.now().toString().slice(-6);
-    const order = { id, at: new Date().toISOString(), items: cart.items(), total: cart.total(), form };
+  // Sends the order to the server (api/orders.js), which prices it again and saves it in YETZIA's database.
+  // One key per checkout: a double click or a retry after a network error returns the same order instead of a second one.
+  async function placeOrder(form) {
+    if (!LS.get('orderKey', '')) LS.set('orderKey', crypto.randomUUID());
+    let r, res = {};
+    try {
+      r = await fetch('/api/orders', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ key: LS.get('orderKey', ''), items: cart.items().map(({ id, opt, qty }) => ({ id, opt, qty })), coupon: cart.coupon(), form }) });
+      res = await r.json().catch(() => ({}));
+    } catch { throw new Error('אין חיבור לאינטרנט. בדקו את החיבור ונסו שוב.'); }
+    if (!r.ok) throw new Error(res.error || 'משהו השתבש בשליחת ההזמנה. נסו שוב.');
+    const order = { id: String(res.order_no), at: new Date().toISOString(), items: cart.items(), total: +res.total, form };
     order.points = points.earn(order.total); points.add(order.points);
     LS.set('orders', [order, ...LS.get('orders', [])].slice(0, 20));
-    cart.clear(); LS.set('coupon', '');
+    LS.set('orderKey', ''); cart.clear(); LS.set('coupon', '');
     return order;
   }
 

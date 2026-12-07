@@ -527,7 +527,8 @@
       $$('.co-form .invalid').forEach(x => x.classList.remove('invalid')); bad.forEach(x => x.classList.add('invalid'));
       if (bad.length) { const er = $('#co-err'); er.textContent = bad[0].name === 'phone' ? 'מספר הטלפון לא תקין (לדוגמה 050-1234567)' : bad[0].name === 'terms' ? 'צריך לאשר את התקנון' : 'יש למלא את כל השדות המסומנים'; er.hidden = false; bad[0].focus(); return; }
       const { terms, ...keep } = d; KG.LS.set('form', keep);
-      const o = KG.placeOrder(d); location.hash = '#/done/' + o.id;
+      const btn = f.querySelector('button.primary'), er = $('#co-err'); btn.disabled = true; er.hidden = true;
+      KG.placeOrder(d).then(o => { location.hash = '#/done/' + o.id; }, err => { er.textContent = err.message; er.hidden = false; btn.disabled = false; });
     }
   });
   document.addEventListener('keydown', e => {
