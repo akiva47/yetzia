@@ -1,0 +1,40 @@
+/* A clean studio frame, shared by every product placement. */
+.card-img { background: #fff; }
+img.product-photo {
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+}
+.card-img img.product-photo { padding: 3%; }
+.g-main { background: #fff; }
+.g-main img.product-photo { width: 100%; min-width: 0; padding: 2%; }
+.g-thumbs button { background: #fff; }
+.g-thumbs img.product-photo { padding: 3px; }
+.lb-in:has(.product-photo) { background: #fff; }
+.lb-in img.product-photo { padding: 12px; }
+.lb-in:has(.product-photo) .x,
+.lb-in:has(.product-photo) .lb-nav { background: #101613; color: #fff; }
+.line img.product-photo, .s-item img.product-photo,
+.upsell .mini img.product-photo, .dr-card img.product-photo { padding: 4px; }
+.sw-fan img.product-photo { object-fit: contain; }
+.swc > img.product-photo { padding: 16px 12px 90px; }
+.stand.kit { background: #fff; }
+.stand.kit img.bg.product-photo { object-fit: contain; object-position: center; padding: 12px 8px 80px; }
+@media (hover: hover) {
+  .card:hover .card-img img.product-photo { transform: scale(1.025); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-img img.product-photo { transition: none; }
+  .card:hover .card-img img.product-photo { transform: none; }
+}
+/* The generated canvas already includes its own safe margin. */
+.card-img img.product-photo[data-framed],
+.g-main img.product-photo[data-framed],
+.g-thumbs img.product-photo[data-framed],
+.lb-in img.product-photo[data-framed],
+.line img.product-photo[data-framed],
+.s-item img.product-photo[data-framed],
+.upsell .mini img.product-photo[data-framed],
+.dr-card img.product-photo[data-framed] { padding: 0; }
+.g-main { aspect-ratio: 1; align-items: flex-start; }
+.g-main img { height: 100%; }

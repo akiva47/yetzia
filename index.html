@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>יציע — חולצות כדורגל</title>
+<meta name="description" content="אלפי חולצות כדורגל של הקבוצות והנבחרות הגדולות. בית, חוץ, שלישית ורטרו. שם ומספר על הגב. משלוח חינם מ־2 פריטים.">
+<meta name="theme-color" content="#07090a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2307090a%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2214%22%20width%3D%2244%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%2319e36b%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2228%22%20width%3D%2232%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2242%22%20width%3D%2220%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Secular+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+:root {
+  --bg: #07090a; --fg: #f3f6f2; --muted: #95a09a; --line: #1f2724; --card: #0f1412; --soft: #151c19;
+  --acc: #19e36b; --acc-fg: #04120a; --acc2: #19e36b; --gold: #f5c84c;
+  --font: 'Heebo', system-ui, sans-serif; --display: 'Secular One', 'Heebo', sans-serif;
+  --r: 14px; --shadow: 0 20px 60px rgba(0, 0, 0, .6);
+}
+body { background: radial-gradient(1200px 600px at 80% -10%, rgba(25, 227, 107, .08), transparent 60%), var(--bg); }
+.wish { background: rgba(7, 9, 10, .7); } .wish svg { stroke: #fff; }
+.btn { border-color: var(--line); } .btn.ghost:hover { border-color: var(--acc); color: var(--acc); }
+.chip.on { background: var(--acc); color: var(--acc-fg); border-color: var(--acc); }
+.sizes button.on, .g-thumbs button.on { border-color: var(--acc); } .sizes button.on { background: var(--acc); color: var(--acc-fg); }
+.seg button.on { background: var(--acc); color: var(--acc-fg); }
+.card { border: 1px solid var(--line); transition: border-color .2s, transform .2s var(--ease); }
+.card:hover { border-color: rgba(25, 227, 107, .5); transform: translateY(-2px); }
+.card-img { background: #e9ece8; }
+.quick { background: var(--soft); } .quick:hover { background: var(--acc); }
+.toast { background: var(--acc); color: var(--acc-fg); }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 60; background: rgba(7, 9, 10, .82); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--line); }
+.ticker { background: var(--acc); color: var(--acc-fg); font-weight: 800; font-size: .84rem; overflow: hidden; white-space: nowrap; height: 32px; display: flex; align-items: center; }
+.ticker-track { display: inline-flex; gap: 48px; animation: tick 40s linear infinite; padding-inline-start: 100%; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+@keyframes tick { to { transform: translateX(100%); } }
+.nav { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 10px var(--pad); }
+.logo svg { height: 34px; }
+.nav-links { display: flex; gap: 4px; margin-inline-start: 12px; }
+.nav-links a { white-space: nowrap; padding: 8px 12px; border-radius: 999px; font-weight: 700; font-size: .95rem; color: var(--muted); }
+.nav-links a:hover, .nav-links a.on { color: var(--fg); background: var(--soft); }
+.nav-tools { margin-inline-start: auto; display: flex; gap: 6px; align-items: center; }
+.icon-btn { position: relative; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+.icon-btn:hover { background: var(--soft); }
+.icon-btn [data-cart-count], .icon-btn [data-wish-count] { position: absolute; top: 2px; inset-inline-end: 0; }
+.search-pill { display: flex; align-items: center; gap: 10px; min-width: 260px; height: 44px; padding: 0 16px; border-radius: 999px; background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+.search-pill kbd { margin-inline-start: auto; font-size: .75rem; border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; }
+.aud { display: flex; gap: 2px; background: var(--soft); border-radius: 999px; padding: 3px; }
+.aud a { padding: 6px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700; color: var(--muted); }
+.aud a:hover { color: var(--fg); }
+.aud a.on { background: var(--acc); color: #04130a; }
+@media (max-width: 1100px) { .search-pill { min-width: 0; width: 44px; padding: 0; justify-content: center; } .search-pill span, .search-pill kbd { display: none; } }
+@media (max-width: 900px) { .nav-links, .aud { display: none; } .burger { display: grid !important; } }
+.burger { display: none; }
+.mnav { position: fixed; inset: 0; z-index: 95; background: var(--bg); padding: 80px var(--pad) 40px; display: grid; align-content: start; gap: 6px; overflow-y: auto; }
+.mnav a { font-family: var(--display); font-size: 2rem; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.mnav .mnav-aud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.mnav .mnav-aud a { font-size: 1.15rem; text-align: center; padding: 14px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.mnav .mnav-aud a.on { background: var(--acc); color: #04130a; border-color: var(--acc); }
+.mnav .x { position: absolute; top: 16px; inset-inline-end: 16px; }
+
+/* hero */
+.hero { position: relative; min-height: min(86vh, 820px); display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+.hero-bg { position: absolute; inset: 0; z-index: -2; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); animation: settle 2.4s var(--ease) forwards; }
+@keyframes settle { to { transform: scale(1); } }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--bg) 4%, rgba(7, 9, 10, .55) 45%, rgba(7, 9, 10, .25)), linear-gradient(270deg, rgba(7, 9, 10, .85), transparent 60%); }
+.floodlight { position: absolute; top: -20%; width: 40vw; height: 140%; background: radial-gradient(closest-side, rgba(255, 255, 255, .16), transparent); filter: blur(10px); z-index: -1; animation: sweep 9s ease-in-out infinite alternate; }
+@keyframes sweep { from { transform: translateX(10vw) rotate(12deg); } to { transform: translateX(-50vw) rotate(-12deg); } }
+.hero-in { max-width: var(--max); margin: 0 auto; width: 100%; padding: 0 var(--pad) clamp(40px, 8vh, 90px); }
+.hero h1 { font-size: clamp(2.8rem, 8.5vw, 7.4rem); line-height: .92; letter-spacing: -.01em; margin: 0 0 18px; max-width: 12ch; }
+.hero h1 em { font-style: normal; color: var(--acc); display: block; }
+.hero h1 span { display: block; opacity: 0; transform: translateY(30px); animation: up .8s var(--ease) forwards; }
+.hero h1 span:nth-child(2) { animation-delay: .12s; } .hero h1 span:nth-child(3) { animation-delay: .24s; }
+@keyframes up { to { opacity: 1; transform: none; } }
+.hero p.lead { font-size: clamp(1.05rem, 2vw, 1.3rem); color: #cdd5cf; max-width: 46ch; }
+.hero-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.hero-cta .btn.ghost { border-color: rgba(255, 255, 255, .35); }
+.score { position: absolute; top: clamp(20px, 6vh, 60px); inset-inline-end: var(--pad); display: grid; grid-template-columns: auto auto auto; gap: 0; border-radius: 12px; overflow: hidden; font-family: var(--display); box-shadow: var(--shadow); background: #000; border: 1px solid #2a2a2a; }
+.score > * { padding: 10px 16px; display: grid; place-items: center; }
+.score .n { font-size: 2.2rem; background: #111; color: var(--gold); min-width: 64px; font-variant-numeric: tabular-nums; }
+.score .lbl { font-size: .7rem; letter-spacing: .1em; color: #aaa; font-family: var(--font); font-weight: 700; }
+@media (max-width: 700px) { .score { display: none; } }
+
+/* sections */
+.sec { max-width: var(--max); margin: 0 auto; padding: clamp(44px, 8vw, 100px) var(--pad) 0; }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; flex-wrap: wrap; }
+.sec-head h2 { font-size: clamp(2rem, 5vw, 3.6rem); margin: 0; }
+.sec-head p { color: var(--muted); margin: 0; max-width: 46ch; }
+.kicker { color: var(--acc); font-weight: 800; letter-spacing: .14em; font-size: .8rem; text-transform: uppercase; margin-bottom: 8px; display: block; }
+
+/* trust strip */
+.trust { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--line); max-width: var(--max); margin: 0 auto; }
+.trust div { padding: 18px var(--pad); display: flex; gap: 12px; align-items: center; font-weight: 700; }
+.trust div + div { border-inline-start: 1px solid var(--line); }
+.trust b { font-size: 1.6rem; }
+.trust small { display: block; color: var(--muted); font-weight: 500; }
+@media (max-width: 800px) { .trust { grid-template-columns: 1fr 1fr; } .trust div:nth-child(3) { border-inline-start: 0; } .trust div { border-top: 1px solid var(--line); padding: 14px; font-size: .9rem; } }
+
+/* team wall */
+.teamwall { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.tw { display: grid; justify-items: center; gap: 8px; padding: 16px 8px 12px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); text-align: center; font-weight: 700; font-size: .85rem; transition: border-color .2s, transform .2s var(--ease); position: relative; overflow: hidden; }
+.tw::before { content: ''; position: absolute; inset: auto 0 0 0; height: 3px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+.tw:hover { border-color: var(--c1); transform: translateY(-2px); }
+.tw .mark { width: 52px; height: 52px; }
+.tw .mark-txt { font-size: .9rem; }
+.league-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 14px; scrollbar-width: none; }
+.league-tabs button { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; font-weight: 700; font-size: .9rem; background: var(--card); }
+.league-tabs button img { width: 26px; height: 26px; object-fit: contain; background: #fff; border-radius: 50%; padding: 2px; }
+.league-tabs button.on { background: var(--fg); color: var(--bg); }
+
+/* israel */
+.israel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 900px) { .israel { grid-template-columns: 1fr 1fr; } }
+.stand { position: relative; aspect-ratio: 3 / 4; border-radius: var(--r); overflow: hidden; display: flex; align-items: end; isolation: isolate; }
+.stand img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .5s var(--ease); }
+.stand:hover img.bg { transform: scale(1.03); }
+.stand::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--c1) 0%, transparent 70%); opacity: .95; }
+.stand div { padding: 16px; display: flex; align-items: center; gap: 10px; color: #fff; }
+.stand .mark { width: 44px; height: 44px; background: #fff; border-radius: 50%; padding: 4px; }
+.stand b { font-family: var(--display); font-size: 1.4rem; display: block; line-height: 1; }
+.stand small { opacity: .85; }
+.stand.kit { background: #fff; }
+.stand.kit img.bg { object-position: 50% 30%; }
+.stand.kit::after { background: linear-gradient(0deg, #07090a 0%, rgba(7, 9, 10, .85) 22%, transparent 55%); box-shadow: inset 0 -5px 0 var(--c1); }
+.st-grid.fade { animation: stFade .45s var(--ease); }
+@keyframes stFade { from { opacity: 0; transform: translateY(6px); } }
+.st-tabs button { position: relative; overflow: hidden; }
+.st-tabs button.on::after { content: ''; position: absolute; inset-inline-start: 0; bottom: 0; height: 3px; width: 100%; background: var(--acc); transform-origin: right; animation: stBar 12s linear; }
+.st-tabs.paused button.on::after, .a11y-motion .st-tabs button.on::after { animation: none; }
+@keyframes stBar { from { transform: scaleX(0); } }
+
+/* dice: 3D cube that lands on the rolled face */
+.dice { display: grid; grid-template-columns: 240px 1fr; grid-template-areas: "stage txt" "res res"; gap: 18px 40px; align-items: center; padding: clamp(22px, 4vw, 44px); border-radius: 28px; border: 1px solid var(--line); background: radial-gradient(90% 90% at 15% 0%, rgba(25, 227, 107, .2), transparent 60%), linear-gradient(160deg, #0f1a15, #07090a); overflow: hidden; }
+.dice-stage { grid-area: stage; display: grid; justify-items: center; gap: 22px; padding: 18px 0 4px; perspective: 700px; }
+.cube-btn { --s: 116px; width: var(--s); height: var(--s); padding: 0; background: none; border: 0; cursor: pointer; transform-style: preserve-3d; }
+.cube-tilt { width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(-20deg) rotateY(28deg); }
+.cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 1.1s cubic-bezier(.2, .8, .2, 1); }
+.face { position: absolute; inset: 0; border-radius: 16%; background: linear-gradient(145deg, #ffffff, #d9e3dd); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .05), inset 0 -10px 18px rgba(0, 0, 0, .1); display: grid; grid-template-columns: repeat(3, 1fr); padding: 17%; gap: 4%; backface-visibility: hidden; }
+.face i { width: 72%; aspect-ratio: 1; border-radius: 50%; background: #0b0f0d; justify-self: center; align-self: center; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .6); }
+.face.f1 i { width: 100%; background: var(--acc); box-shadow: 0 0 16px rgba(25, 227, 107, .6); }
+.f1 { transform: translateZ(calc(var(--s) / 2)); } .f6 { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.f3 { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); } .f4 { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.f2 { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); } .f5 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+.cube-shadow { width: 120px; height: 16px; border-radius: 50%; background: radial-gradient(closest-side, rgba(25, 227, 107, .45), transparent); transition: transform .5s var(--ease), opacity .5s; }
+.dice-stage.rolling .cube-btn { animation: hop 1.1s var(--ease); }
+.dice-stage.rolling .cube-shadow { animation: shrink 1.1s var(--ease); }
+@keyframes hop { 35% { translate: 0 -46px; } 70% { translate: 0 0; } 85% { translate: 0 -8px; } }
+@keyframes shrink { 35% { transform: scale(.55); opacity: .5; } 70% { transform: none; opacity: 1; } }
+.dice-txt { grid-area: txt; display: grid; gap: 12px; justify-items: start; }
+.dice-txt h2 { font-size: clamp(2rem, 4.6vw, 3.2rem); margin: 0; line-height: 1; }
+.dice-txt p { margin: 0; }
+.dice-f { display: flex; gap: 8px; flex-wrap: wrap; }
+.dice-res { grid-area: res; }
+.dr-card { display: grid; grid-template-columns: 130px 1fr; gap: 16px; align-items: center; padding: 12px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); animation: drIn .5s var(--ease) both; }
+.dr-card > a { grid-row: span 2; }
+.dr-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; background: #fff; }
+.dr-card b { display: block; font-family: var(--display); font-size: 1.4rem; line-height: 1.1; }
+.dr-act { grid-column: 2; display: flex; gap: 8px; flex-wrap: wrap; margin-top: -4px; }
+@keyframes drIn { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+@media (max-width: 700px) {
+  .dice { grid-template-columns: 1fr; grid-template-areas: "stage" "txt" "res"; text-align: center; gap: 14px; }
+  .dice-txt { justify-items: center; } .dice-f { justify-content: center; }
+  .dice-txt .btn.big { width: 100%; }
+  .cube-btn { --s: 100px; }
+  .dr-card { grid-template-columns: 96px 1fr; text-align: start; }
+  .dr-card > a { grid-row: auto; }
+  .dr-act { grid-column: 1 / -1; display: grid; grid-template-columns: 1.4fr 1fr 1fr; margin: 0; }
+  .dr-act .btn { padding-inline: 8px; min-height: 44px; }
+}
+
+/* swipe: home teaser */
+.sw-teaser { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: center; padding: clamp(22px, 4vw, 44px); border-radius: 28px; background: linear-gradient(135deg, #19e36b, #0c9c47); color: #04120a; overflow: hidden; }
+.sw-teaser .kicker { color: #04120a; }
+.sw-teaser h2 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0 0 8px; line-height: 1; }
+.sw-teaser p { margin: 0 0 18px; max-width: 46ch; font-weight: 500; }
+.sw-teaser .btn.primary { background: #04120a; color: #19e36b; border-color: #04120a; }
+.sw-fan { position: relative; height: 250px; }
+.sw-fan img { position: absolute; top: 14px; left: 50%; width: 150px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 18px; background: #fff; border: 4px solid #fff; box-shadow: 0 18px 40px rgba(0, 0, 0, .3); transition: translate .25s var(--ease); }
+.sw-fan img:nth-child(1) { transform: translateX(-118%) rotate(-12deg); }
+.sw-fan img:nth-child(2) { transform: translateX(-50%) translateY(-8px); z-index: 2; }
+.sw-fan img:nth-child(3) { transform: translateX(18%) rotate(12deg); }
+.sw-teaser:hover .sw-fan img:nth-child(2) { translate: 0 -6px; }
+@media (max-width: 760px) { .sw-teaser { grid-template-columns: 1fr; text-align: center; } .sw-teaser p { margin-inline: auto; } .sw-fan { height: 200px; } .sw-fan img { width: 120px; } }
+
+/* swipe: the deck page */
+.swipe-page { max-width: 520px; margin: 0 auto; padding: 14px var(--pad) 40px; }
+.sw-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.sw-head h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.4rem); }
+.sw-head p { margin: 2px 0 0; font-size: .88rem; }
+.sw-saved { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); font-weight: 700; white-space: nowrap; }
+.sw-f { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 12px calc(var(--pad) * -1) 0; padding: 0 var(--pad) 4px; }
+.sw-f .chip { white-space: nowrap; }
+.deck { position: relative; height: clamp(380px, calc(100dvh - 330px), 620px); margin-top: 12px; }
+.swc { position: absolute; inset: 0; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 20px 50px rgba(0, 0, 0, .45); transform: translateY(calc(var(--d) * 14px)) scale(calc(1 - var(--d) * .05)); transition: transform .3s var(--ease), opacity .3s; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.swc.drag { transition: none; cursor: grabbing; }
+.swc img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.swc-info { position: absolute; inset-inline: 0; bottom: 0; padding: 70px 16px 16px; background: linear-gradient(0deg, rgba(0, 0, 0, .88), transparent); color: #fff; display: flex; align-items: center; gap: 10px; }
+.swc-info .mark { width: 42px; height: 42px; background: #fff; border-radius: 50%; padding: 3px; }
+.swc-info div { flex: 1; min-width: 0; }
+.swc-info b { display: block; font-family: var(--display); font-size: 1.3rem; line-height: 1.1; }
+.swc-info small { opacity: .85; }
+.swc-info .price { font-size: 1.25rem; font-weight: 800; }
+.why { position: absolute; top: 14px; inset-inline-start: 14px; background: rgba(7, 9, 10, .82); color: var(--acc); font-weight: 700; font-size: .82rem; padding: 6px 12px; border-radius: 999px; }
+.swc-more { position: absolute; top: 14px; inset-inline-end: 14px; background: rgba(255, 255, 255, .92); color: #111; font-weight: 700; font-size: .82rem; padding: 8px 12px; border-radius: 999px; }
+.stamp { position: absolute; top: 32%; padding: 6px 16px; border: 4px solid; border-radius: 12px; font-size: 1.7rem; font-weight: 900; opacity: 0; pointer-events: none; background: rgba(255, 255, 255, .88); }
+.stamp.yes { left: 18px; color: #0c9c47; rotate: -14deg; }
+.stamp.no { right: 18px; color: #e0383e; rotate: 14deg; }
+.stamp.cart { left: 50%; translate: -50% 0; top: auto; bottom: 34%; color: #1f6fe0; }
+.sw-ctl { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 18px; }
+.sw-ctl button { width: 60px; height: 60px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); font-size: 1.5rem; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0, 0, 0, .35); transition: transform .15s; }
+.sw-ctl button:active { transform: scale(.9); }
+.sw-ctl .sm { width: 46px; height: 46px; font-size: 1.1rem; }
+.sw-ctl .no { color: #ff5a5f; } .sw-ctl .yes { color: var(--acc); width: 68px; height: 68px; } .sw-ctl .cart { color: #59a8ff; }
+.sw-tip { text-align: center; font-size: .8rem; margin: 10px 0 0; }
+@media (hover: none) { .sw-tip { display: none; } }
+.sw-sheet { position: fixed; inset: auto 0 0 0; z-index: 110; display: grid; gap: 12px; background: var(--card); border-top: 1px solid var(--line); border-radius: 22px 22px 0 0; padding: 18px var(--pad) calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -20px 50px rgba(0, 0, 0, .5); animation: sheetUp .3s var(--ease); }
+@keyframes sheetUp { from { transform: translateY(100%); } }
+.on-swipe .wa-float { display: none; }
+.on-swipe .a11y-btn { bottom: 16px; width: 40px; height: 40px; font-size: 1.2rem; }
+
+/* players */
+.players-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(170px, 1fr); gap: 12px; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; }
+.pcard { position: relative; aspect-ratio: 3 / 4; border-radius: var(--r); overflow: hidden; display: flex; align-items: end; isolation: isolate; background: var(--soft); }
+.pcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; z-index: -2; filter: grayscale(.4) contrast(1.1); transition: filter .3s, transform .4s var(--ease); }
+.pcard:hover img { filter: none; transform: scale(1.03); }
+.pcard::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(0, 0, 0, .9), transparent 55%); }
+.pcard div { padding: 14px; } .pcard b { font-family: var(--display); font-size: 1.3rem; display: block; } .pcard small { color: var(--acc); font-weight: 700; }
+.pcard .num { position: absolute; top: 8px; inset-inline-end: 12px; font-family: var(--display); font-size: 3.4rem; color: rgba(255, 255, 255, .25); line-height: 1; }
+
+/* retro decades */
+.decades { display: flex; gap: 10px; flex-wrap: wrap; }
+.decades a { flex: 1 1 120px; padding: 22px 16px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); font-family: var(--display); font-size: 2rem; text-align: center; transition: border-color .2s, color .2s; }
+.decades a small { display: block; font-family: var(--font); font-size: .8rem; color: var(--muted); }
+.decades a:hover { border-color: var(--gold); color: var(--gold); }
+
+/* predict CTA */
+.pred-cta { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; border-radius: 24px; padding: clamp(24px, 5vw, 56px); background: linear-gradient(120deg, #0038b8, #0a1f5c); position: relative; overflow: hidden; }
+.pred-cta::after { content: '⚽'; position: absolute; font-size: 18rem; inset-inline-start: -40px; bottom: -80px; opacity: .08; }
+.pred-cta h2 { font-size: clamp(2rem, 5vw, 3.6rem); margin: 0 0 8px; }
+.pred-cta .btn.primary { background: #fff; color: #0038b8; border-color: #fff; }
+.mini-fx { display: grid; gap: 8px; }
+.mini-fx div { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, .08); font-weight: 700; font-size: .92rem; }
+.mini-fx span { display: flex; align-items: center; gap: 8px; } .mini-fx .mark { width: 24px; height: 24px; }
+@media (max-width: 800px) { .pred-cta { grid-template-columns: 1fr; } }
+
+footer { margin-top: 100px; border-top: 1px solid var(--line); }
+.foot { max-width: var(--max); margin: 0 auto; padding: 48px var(--pad) 120px; display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 30px; }
+.foot h3 { font-size: 1rem; font-family: var(--font); font-weight: 800; }
+.foot a { display: block; color: var(--muted); padding: 4px 0; } .foot a:hover { color: var(--acc); }
+.foot .big { font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; }
+@media (max-width: 800px) { .foot { grid-template-columns: 1fr 1fr; } .foot > :first-child { grid-column: 1 / -1; } }
+.payments { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.payments span { padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: .78rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="shared/product-images.css">
+</head>
+<body>
+<a class="skip" href="#app">דלג לתוכן הראשי</a>
+<header class="top">
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    <span>🔥 הזמנה ראשונה? 10% הנחה עם הקוד YETZIA10</span><span>🚚 2 פריטים = משלוח חינם</span><span>⭐ כל ₪1 = נקודת יציע</span><span>👥 הזמנה קבוצתית לחברים ולקבוצת הילדים</span><span>👕 שם ומספר על הגב ב־₪9.9</span><span>⭐ גרסת שחקן או אוהד</span><span>🔁 החלפת מידה עד 14 ימים</span><span>⚽ חדש: עונת 26/27 באתר</span><span>🇮🇱 ליגת העל, נבחרות, רטרו</span>
+  </div></div>
+  <nav class="nav" aria-label="ראשי">
+    <button class="icon-btn burger" data-act="menu" aria-label="תפריט"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="logo" href="#/" aria-label="יציע — דף הבית"><svg class="brand-logo" direction="ltr" height="34" viewBox="0 0 150 40" role="img" aria-label="יציע — YETZIA"><g transform="translate(118 6)"><rect x="0" y="0" width="30" height="7" rx="3.5" fill="#19e36b"/><rect x="4" y="10.5" width="22" height="7" rx="3.5" fill="#f3f6f2"/><rect x="8" y="21" width="14" height="7" rx="3.5" fill="#f3f6f2"/></g><text x="110" y="29" text-anchor="end" font-family="Heebo, Rubik, system-ui, sans-serif" font-weight="900" font-size="30" fill="#f3f6f2" letter-spacing="-.5">יציע</text><text x="148" y="39" text-anchor="end" font-family="system-ui, sans-serif" font-weight="800" font-size="6.5" letter-spacing="2.6" fill="#f3f6f2" opacity=".7">YETZIA</text></svg></a>
+    <div class="nav-links">
+      <a href="#/swipe" data-nav="swipe">🔥 החלקה</a><a href="#/shop?g=club" data-nav="shop">קבוצות</a><a href="#/shop?g=nation">נבחרות</a><a href="#/shop?k=retro">רטרו</a><a href="#/players" data-nav="players">שחקנים</a><a href="#/shop?l=israeli-premier-league">🇮🇱 ליגת העל</a><a href="#/predict" data-nav="predict">ניחושים</a><a href="#/gift" data-nav="gift">🎁 מתנה</a>
+    </div>
+    <div class="nav-tools">
+      <div class="aud" role="group" aria-label="קטגוריה"><a href="#/shop?a=men">גברים</a><a href="#/shop?a=women">נשים</a><a href="#/shop?a=kids">ילדים</a></div>
+      <button class="search-pill" data-act="opensearch" aria-label="חיפוש"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>חפשו קבוצה, נבחרת או שחקן</span><kbd>/</kbd></button>
+      <a class="icon-btn" href="#/saved" aria-label="שמורים"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4l1 1.5 1-1.5c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><span data-wish-count>0</span></a>
+      <button class="icon-btn" data-act="opencart" aria-label="סל קניות"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span data-cart-count>0</span></button>
+    </div>
+  </nav>
+</header>
+<div class="mnav" id="mnav" hidden><button class="x" data-act="menuclose" aria-label="סגירה">✕</button>
+  <div class="mnav-aud" role="group" aria-label="מחלקה"><a href="#/shop?a=men">גברים</a><a href="#/shop?a=women">נשים</a><a href="#/shop?a=kids">ילדים</a></div>
+  <a href="#/swipe">🔥 החלקה</a><a href="#/shop?g=club">קבוצות</a><a href="#/shop?g=nation">נבחרות</a><a href="#/shop?k=retro">רטרו</a><a href="#/players">שחקנים</a><a href="#/shop?l=israeli-premier-league">ליגת העל</a><a href="#/predict">ניחושים</a><a href="#/gift">כרטיס מתנה</a><a href="#/saved">שמורים</a><a href="#/help">עזרה</a></div>
+
+<main id="app" tabindex="-1"></main>
+
+<footer><div class="foot">
+  <div><p class="big">לא קונים חולצה.<br><span style="color:var(--acc)">מצטרפים ליציע.</span></p><p class="muted">כל הקבוצות, כל הנבחרות, יותר מאלף חולצות רטרו. שם ומספר על הגב, משלוח חינם מ־2 פריטים.</p>
+    <div class="payments" aria-label="תשלום מאובטח"><span>🔒 סליקה ישראלית מאובטחת</span><span>PayPlus / Grow</span></div></div>
+  <div><h3>חנות</h3><a href="#/shop?sort=new">חדש באתר</a><a href="#/shop?k=retro">רטרו</a><a href="#/players">לפי שחקן</a><a href="#/shop?a=kids">ילדים</a><a href="#/shop?a=women">נשים</a></div>
+  <div><h3>עזרה</h3><a href="#/help/delivery">משלוחים</a><a href="#/help/returns">החלפות והחזרות</a><a href="#/help/sizes">מדריך מידות</a><a href="#/help/payment">תשלום</a><a href="#/help/track">מעקב הזמנה</a><a href="#/help/faq">שאלות נפוצות</a></div>
+  <div><h3>יציע</h3><a href="#/help/about">עלינו</a><a href="#/gift">כרטיס מתנה</a><a href="#/help/contact">צור קשר</a><a href="#/help/terms">תקנון</a><a href="#/help/accessibility">הצהרת נגישות</a><a href="#/predict">משחק הניחושים</a></div>
+</div></footer>
+
+<script src="shared/data.js"></script>
+<script src="shared/core.js"></script>
+<script src="shared/product-images.js"></script>
+<script src="shared/views.js"></script>
+<script>
+(function () {
+  const { esc, fmt, img, team, link } = KG; const { card, rail, teamMark, $, $$ } = V;
+  const D = KG.D, T = KG.teams;
+  const STANDS = { 'maccabi-ta': '/scenes/stand-maccabi.jpg', 'hapoel-ta': '/scenes/stand-hapoel.jpg', 'beitar': '/scenes/stand-beitar.jpg', 'hapoel-beer-sheva': '/scenes/stand-beersheva.jpg' };
+  const FEATURED = ['real-madrid', 'barcelona', 'man-city', 'liverpool', 'arsenal', 'psg', 'bayern', 'inter', 'milan', 'juventus', 'man-utd', 'chelsea', 'napoli', 'atletico', 'dortmund', 'al-nassr', 'inter-miami', 'boca', 'maccabi-haifa', 'beitar', 'maccabi-ta', 'hapoel-beer-sheva', 'argentina', 'brazil', 'france', 'portugal', 'spain', 'israel'];
+
+  function home() {
+    const fav = KG.fav.get() && T[KG.fav.get()];
+    const fresh = KG.filter({ sort: 'pop' }).filter(p => KG.isNew(p) && p.a === 'men' && ['home', 'away', 'third'].includes(p.k)).slice(0, 16);
+    const recents = KG.recent.list().slice(0, 12).map(id => KG.byId[id]);
+    const leagues = D.leagues.filter(l => l.id !== 'nations').slice(0, 14);
+    const total = D.products.length, teamsN = D.teams.length;
+    return `
+    <section class="hero">
+      <div class="hero-bg"><img src="${KG.asset('/scenes/derby.jpg')}" alt="" width="1600" height="900" fetchpriority="high"></div>
+      <div class="floodlight" aria-hidden="true"></div>
+      <div class="score" aria-label="מלאי באתר"><div class="n">${total.toLocaleString('he-IL')}</div><div class="lbl">חולצות<br>באתר</div><div class="n">${teamsN}</div></div>
+      <div class="hero-in">
+        <span class="kicker">⚽ חולצות כדורגל · בית, חוץ ורטרו</span>
+        <h1><span>לא קונים</span><span>חולצה.</span><span><em>מצטרפים ליציע.</em></span></h1>
+        <p class="lead">חולצות של כל הקבוצות והנבחרות הגדולות, עם השם והמספר שלכם על הגב. 2 פריטים = משלוח חינם.</p>
+        <div class="hero-cta"><a class="btn primary big" href="#/shop?sort=new">לחולצות החדשות ←</a></div>
+      </div>
+    </section>
+    <div class="trust"><div><b>🚚</b><span>משלוח חינם<small>מ־2 פריטים</small></span></div><div><b>🔁</b><span>החלפת מידה<small>עד 14 ימים</small></span></div><div><b>👕</b><span>שם ומספר<small>רק ${fmt(KG.PRICE.print)}</small></span></div><div><b>💬</b><span>וואטסאפ<small>${KG.supportOpen() ? '🟢 זמינים עכשיו' : 'א׳–ה׳ 9–20'}</small></span></div></div>
+
+    ${fav ? `<section class="sec"><div class="sec-head"><div><span class="kicker">❤️ הקבוצה שלך</span><h2>${esc(fav.he)}</h2></div><a class="btn ghost" href="${link('team', [fav.id])}">לכל החולצות של ${esc(fav.he)} ←</a></div>
+      <div class="grid">${KG.filter({ t: fav.id, sort: 'new' }).slice(0, 8).map(p => card(p)).join('')}</div></section>` : ''}
+
+    <section class="sec"><div class="sec-head"><div><span class="kicker">בחרו קבוצה</span><h2>לפי ליגה</h2></div><p>ליגה, קבוצה, חולצה. שלושה קליקים. ${teamsN} קבוצות ונבחרות.</p></div>
+      <div class="league-tabs" role="tablist">${[{ id: 'top', he: '⭐ הכי אהובות' }, ...leagues, D.leagues.find(l => l.id === 'nations')].map((l, i) => `<button role="tab" aria-selected="${!i}" class="${i ? '' : 'on'}" data-act="ltab" data-l="${l.id}">${l.id !== 'top' && l.id !== 'nations' ? `<img src="${KG.leagueLogo(l)}" alt="" width="26" height="26" loading="lazy" onerror="this.remove()">` : ''}${esc(l.he)}</button>`).join('')}</div>
+      <div class="teamwall" id="teamwall">${wall('top')}</div></section>
+
+    <section class="sec"><a class="sw-teaser" href="#/swipe"><div class="sw-fan" aria-hidden="true">${fresh.filter((p, i, L) => L.findIndex(x => x.t === p.t) === i).slice(0, 3).map(p => `<img src="${img(p)}" alt="" width="150" height="200" loading="lazy">`).join('')}</div>
+      <div><span class="kicker">✨ חדש ביציע</span><h2>החליקו על חולצות.</h2><p>אנחנו מציעים, אתם מחליקים: ימינה לשמור, שמאלה לדלג, למעלה לסל. כל החלקה מלמדת אותנו מה אתם אוהבים, וההצעות משתפרות.</p><span class="btn primary big">🔥 להתחיל להחליק</span></div></a></section>
+
+    <div class="sec" style="padding-top:40px">${rail('<span class="kicker">חדש באתר</span>עונת 26/27', fresh, '#/shop?sort=new')}</div>
+
+    <section class="sec" id="stands"><div class="sec-head"><div><span class="kicker">🔄 הכי חמות בכל ליגה</span><h2 id="st-title"></h2></div><a class="btn ghost" id="st-all" href="#/shop"></a></div>
+      <div class="league-tabs st-tabs" role="tablist" aria-label="בחירת ליגה">${ROT.map(id => KG.leagues[id]).map(l => `<button role="tab" data-act="stab" data-l="${l.id}">${l.id !== 'nations' ? `<img src="${KG.leagueLogo(l)}" alt="" width="26" height="26" loading="lazy" onerror="this.remove()">` : '🌍 '}${esc(l.he)}</button>`).join('')}</div>
+      <div class="israel st-grid" id="st-grid" aria-live="polite"></div></section>
+
+    <section class="sec"><div class="dice">
+      <div class="dice-stage" id="dice-stage"><button class="cube-btn" data-act="roll" aria-label="הטילו את הקובייה"><div class="cube-tilt"><div class="cube" id="cube">${[1, 2, 3, 4, 5, 6].map(n => `<div class="face f${n}">${pips(n)}</div>`).join('')}</div></div></button><div class="cube-shadow"></div></div>
+      <div class="dice-txt"><span class="kicker">🎲 מתלבטים?</span><h2>תנו לקובייה להחליט</h2><p class="muted">לוחצים על הקובייה, והיא בוחרת לכם חולצה.</p>
+        <div class="dice-f" role="group" aria-label="מאיפה הקובייה בוחרת">${DICE_F.map(([k, l]) => `<button class="chip ${k === dice.f ? 'on' : ''}" data-act="dicef" data-f="${k}" aria-pressed="${k === dice.f}">${l}</button>`).join('')}</div>
+        <button class="btn primary big" data-act="roll">🎲 הטילו</button></div>
+      <div class="dice-res" id="dice-res" aria-live="polite"></div></div></section>
+
+    <section class="sec"><div class="sec-head"><div><span class="kicker">⭐ לפי שחקן</span><h2>החולצה של הגיבור שלכם</h2></div><p>כל המדים מהקריירה שלו, עם השם והמספר שהיו על הגב באותה עונה.</p></div>
+      <div class="players-strip">${D.players.map(p => `<a class="pcard" href="${link('players', [p.id])}"><img src="${KG.asset(p.photo)}" alt="${esc(p.he)}" loading="lazy" width="400" height="530"><span class="num">${esc(p.nums?.[0] || '')}</span><div><b>${esc(p.he)}</b><small>${esc(p.tag || '')}</small></div></a>`).join('')}</div></section>
+
+    <section class="sec"><div class="sec-head"><div><span class="kicker">רטרו</span><h2>חולצות שעשו היסטוריה</h2></div><a class="btn ghost" href="#/shop?k=retro">לכל הרטרו ←</a></div>
+      <div class="decades">${[[1980, 1989, '80s'], [1990, 1999, '90s'], [2000, 2009, '00s'], [2010, 2019, '10s']].map(([a, b, l]) => { const n = KG.filter({ k: 'retro', y1: a, y2: b }).length; return n ? `<a href="${link('shop', [], { k: 'retro', y1: a, y2: b, sort: 'old' })}">${l}<small>${n} חולצות</small></a>` : ''; }).join('')}</div></section>
+
+    <section class="sec"><div class="pred-cta"><div><span class="kicker" style="color:#9fd1ff">⚽ משחק הניחושים של יציע</span><h2>ניחוש מדויק.<br>חולצה בחינם.</h2><p>מנחשים את תוצאות המחזור בליגת העל. מי שמסיים ראשון במחזור מקבל חולצה לבחירה. ההשתתפות חינם.</p><a class="btn primary big" href="#/predict">לשחק עכשיו</a></div>
+      <div class="mini-fx">${KG.predict.fixtures().slice(0, 4).map(([a, b]) => `<div><span>${teamMark(T[a], 24)}${esc(T[a].he)}</span><b>? : ?</b><span>${esc(T[b].he)}${teamMark(T[b], 24)}</span></div>`).join('')}</div></div></section>
+
+    ${recents.length ? `<div class="sec" style="padding-top:20px">${rail('צפיתם לאחרונה', recents)}</div>` : ''}`;
+  }
+  const pips = n => { const m = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }[n]; return Array.from({ length: 9 }, (_, i) => `<i style="${m.includes(i) ? '' : 'visibility:hidden'}"></i>`).join(''); };
+  // leagues the stands section cycles through; each visit starts on the next one
+  const ROT = ['premier-league', 'la-liga', 'serie-a', 'bundesliga', 'ligue-1', 'nations', 'israeli-premier-league'].filter(id => KG.leagues[id]);
+  const st = { i: (KG.LS.get('standLeague', -1) + 1) % ROT.length, timer: 0, paused: false };
+  KG.LS.set('standLeague', st.i);
+  function standsShow(i) {
+    st.i = i; const l = KG.leagues[ROT[i]], grid = $('#st-grid'); if (!grid) return;
+    $('#st-title').textContent = l.he;
+    $('#st-all').href = l.id === 'nations' ? '#/shop?g=nation' : link('shop', [], { l: l.id }); $('#st-all').textContent = `לכל ${l.id === 'nations' ? 'הנבחרות' : l.he} ←`;
+    $$('[data-act="stab"]').forEach(b => { const on = b.dataset.l === l.id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    grid.innerHTML = D.teams.filter(t => t.league === l.id).sort((a, b) => b.count - a.count).slice(0, 4).map(t => {
+      const p = KG.filter({ t: t.id, a: 'men', sort: 'pop' }).find(p => ['home', 'away', 'third'].includes(p.k)) || KG.filter({ t: t.id })[0];
+      return `<a class="stand ${STANDS[t.id] ? '' : 'kit'}" href="${link('team', [t.id])}" style="--c1:${t.c1}"><img class="bg" src="${STANDS[t.id] ? KG.asset(STANDS[t.id]) : img(p)}" alt="" loading="lazy" width="600" height="800"><div>${teamMark(t, 44)}<span><b>${esc(t.he)}</b><small>${t.count} פריטים</small></span></div></a>`;
+    }).join('');
+    grid.classList.remove('fade'); void grid.offsetWidth; grid.classList.add('fade');
+    barRestart();
+  }
+  // restart the active tab's progress bar
+  function barRestart() { const on = $('.st-tabs button.on'); if (on) { on.classList.remove('on'); void on.offsetWidth; on.classList.add('on'); } }
+  function standsStart() {
+    clearInterval(st.timer);
+    const sec = $('#stands'); if (!sec) return;
+    standsShow(st.i);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion');
+    if (still) { $('.st-tabs').classList.add('paused'); return; }
+    const pause = v => () => { st.paused = v; $('.st-tabs').classList.toggle('paused', v); if (!v) { barRestart(); standsTick(); } };
+    ['mouseenter', 'focusin'].forEach(ev => sec.addEventListener(ev, pause(true)));
+    ['mouseleave', 'focusout'].forEach(ev => sec.addEventListener(ev, pause(false)));
+    standsTick();
+  }
+  function standsTick() { clearInterval(st.timer); st.timer = setInterval(() => { if (!st.paused && !document.hidden && $('#stands')) standsShow((st.i + 1) % ROT.length); }, 12000); }
+  /* ---------- dice ---------- */
+  const SHIRT_K = ['home', 'away', 'third', 'fourth', 'special', 'retro', 'gk'];
+  const DICE_F = [['', 'הכל'], ['new', 'חדש 26/27'], ['retro', 'רטרו'], ['isr', 'ליגת העל'], ['nation', 'נבחרות']];
+  const inF = (p, f) => (f !== 'new' || KG.isNew(p)) && (f !== 'retro' || p.k === 'retro') && (f !== 'isr' || team(p).league === 'israeli-premier-league') && (f !== 'nation' || team(p).type === 'nation');
+  const FACE = { 1: [0, 0], 2: [-90, 0], 3: [0, -90], 4: [0, 90], 5: [90, 0], 6: [0, 180] }; // cube rotation that brings face n to the front
+  const dice = { f: '', spins: 0 };
+  function roll() {
+    const cube = $('#cube'); if (!cube || dice.busy) return; dice.busy = true;
+    const L = D.products.filter(p => p.a === 'men' && SHIRT_K.includes(p.k) && inF(p, dice.f)), p = L[Math.floor(Math.random() * L.length)];
+    const n = 1 + Math.floor(Math.random() * 6), [x, y] = FACE[n]; dice.spins += 2;
+    cube.style.transform = `rotateX(${x + dice.spins * 360}deg) rotateY(${y + dice.spins * 360}deg)`;
+    const st = $('#dice-stage'); st.classList.remove('rolling'); void st.offsetWidth; st.classList.add('rolling');
+    navigator.vibrate?.(20);
+    setTimeout(() => {
+      dice.busy = false;
+      $('#dice-res').innerHTML = p ? `<div class="dr-card"><a href="#/p/${p.id}"><img src="${img(p)}" alt="${esc(p.n)}" width="130" height="130"></a><div><span class="kicker">יצא ${n} · יצא לכם 🎉</span><b>${esc(team(p).he)}</b><span class="muted">${esc(KG.title(p))} · ${fmt(p.p)}</span></div>
+        <div class="dr-act"><a class="btn primary" href="#/p/${p.id}">לחולצה ←</a><button class="btn ghost" data-act="quick" data-id="${p.id}">+ לסל</button><button class="btn ghost" data-act="roll">🎲 שוב</button></div></div>` : '';
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1000);
+  }
+
+  /* ---------- swipe deck: suggests shirts, learns from every swipe ---------- */
+  const SW_F = [['', '🔥 הכל'], ['new', 'חדש 26/27'], ['retro', 'רטרו'], ['isr', 'ליגת העל'], ['nation', 'נבחרות'], ['women', 'נשים'], ['kids', 'ילדים']];
+  const sw = { f: '', taste: KG.LS.get('swTaste', {}), seen: new Set(KG.LS.get('swSeen', [])), deck: [], hist: [], pending: null };
+  const swPool = f => D.products.filter(p => SHIRT_K.includes(p.k) && p.a === (f === 'women' || f === 'kids' ? f : 'men') && inF(p, f));
+  const HOT = D.products.map(p => p.pop || 0).sort((a, b) => b - a)[Math.floor(D.products.length * .1)];
+  const W8 = { yes: [2, 1, 1], cart: [3, 1.5, 1], no: [-1, -.2, -.3] }; // team, league, kind
+  function learn(p, a, sign = 1) {
+    const t = sw.taste, [wt, wl, wk] = W8[a], add = (k, v) => { t[k] = (t[k] || 0) + v * sign; };
+    add('t:' + p.t, wt); add('l:' + team(p).league, wl); add('k:' + p.k, wk); KG.LS.set('swTaste', t);
+  }
+  function swNext() {
+    const pool = swPool(sw.f), inDeck = new Set(sw.deck.map(p => p.id)), lastT = sw.deck.slice(-2).map(p => p.t);
+    let L = pool.filter(p => !sw.seen.has(p.id) && !inDeck.has(p.id) && !KG.wish.has(p.id));
+    if (!L.length) { pool.forEach(p => sw.seen.delete(p.id)); L = pool.filter(p => !inDeck.has(p.id)); }
+    const t = sw.taste, score = p => (t['t:' + p.t] || 0) * 3 + (t['l:' + team(p).league] || 0) + (t['k:' + p.k] || 0) * .5 + Math.log1p(p.pop || 0) * .4 + Math.random() * 3 - (lastT.includes(p.t) ? 4 : 0);
+    let best = null, bs = -Infinity;
+    for (const p of L) { const s = score(p); if (s > bs) { bs = s; best = p; } }
+    return best;
+  }
+  function why(p) {
+    const t = sw.taste;
+    if ((t['t:' + p.t] || 0) >= 2) return `❤️ כי שמרתם את ${team(p).he}`;
+    if ((t['l:' + team(p).league] || 0) >= 2 && KG.leagues[team(p).league]) return `⚽ כי אתם אוהבים ${KG.leagues[team(p).league].he}`;
+    if ((p.pop || 0) >= HOT) return '🔥 להיט עכשיו';
+    return KG.isNew(p) ? '✨ חדש העונה' : '';
+  }
+  const swCard = (p, d) => { const t = team(p), w = why(p); return `<article class="swc" style="--d:${d}" ${d ? 'aria-hidden="true"' : 'data-top aria-label="' + esc(p.n) + '"'}>
+    <img src="${img(p)}" alt="" width="600" height="800" draggable="false">
+    ${w ? `<span class="why">${esc(w)}</span>` : ''}<a class="swc-more" href="#/p/${p.id}" ${d ? 'tabindex="-1"' : ''}>פרטים</a>
+    <span class="stamp yes">שמור ❤</span><span class="stamp no">דלג ✕</span><span class="stamp cart">לסל 🛒</span>
+    <div class="swc-info">${teamMark(t, 42)}<div><b>${esc(t.he)}</b><small>${esc(KG.title(p))}${p.a !== 'men' ? ' · ' + KG.AUDS[p.a] : ''}</small></div><span class="price">${fmt(p.p)}</span></div></article>`; };
+  function deckRender() {
+    const box = $('#deck'); if (!box) return;
+    while (sw.deck.length < 3) { const p = swNext(); if (!p) break; sw.deck.push(p); }
+    box.innerHTML = sw.deck.slice(0, 3).map((p, i) => swCard(p, i)).reverse().join('') || '<p class="empty">אין עוד חולצות בסינון הזה.</p>';
+    $('#sw-n').textContent = KG.wish.list().length;
+  }
+  const stamps = (c, y, n, k) => [['yes', y], ['no', n], ['cart', k]].forEach(([s, v]) => { c.querySelector('.stamp.' + s).style.opacity = Math.max(0, Math.min(1, v)); });
+  function swAct(a) {
+    const c = $('.swc[data-top]'), p = sw.deck[0]; if (!c || !p || c.dataset.out) return;
+    c.dataset.out = 1; c.classList.remove('drag');
+    c.style.transition = 'transform .35s ease, opacity .35s';
+    c.style.transform = a === 'cart' ? 'translate(0, -120vh) rotate(-4deg)' : `translate(${a === 'yes' ? innerWidth : -innerWidth}px, 40px) rotate(${a === 'yes' ? 24 : -24}deg)`;
+    c.style.opacity = '0'; stamps(c, a === 'yes', a === 'no', a === 'cart');
+    navigator.vibrate?.(12);
+    learn(p, a);
+    if (a === 'yes' && !KG.wish.has(p.id)) KG.wish.toggle(p.id);
+    if (a === 'cart') swCart(p);
+    sw.hist.push([p, a]); sw.seen.add(p.id); KG.LS.set('swSeen', [...sw.seen].slice(-400));
+    setTimeout(() => { sw.deck.shift(); deckRender(); }, 280);
+  }
+  function swCart(p) {
+    const sz = KG.LS.get('lastSize', {})[p.a];
+    if (sz) { KG.cart.add(p.id, { size: sz, version: 'fan' }); V.toast(`🛒 נוסף לסל · מידה ${sz} <button class="link" data-act="opencart">לסל</button>`); return; }
+    sw.pending = p; const sh = $('#sw-sheet');
+    sh.innerHTML = `<b>באיזו מידה? <span class="muted">${esc(team(p).he)} · ${esc(KG.title(p))}</span></b><div class="sizes">${KG.sizesFor(p).map(s => `<button data-act="swsize" data-s="${s}">${s}${p.a === 'kids' ? ` <small>גיל ${KG.KID_AGE[s]}</small>` : ''}</button>`).join('')}</div><button class="btn ghost" data-act="swsheetx">ביטול</button>`;
+    sh.hidden = false; sh.querySelector('button').focus();
+  }
+  function swUndo() {
+    const h = sw.hist.pop(); if (!h) return V.toast('אין מה לבטל');
+    const [p, a] = h; learn(p, a, -1);
+    if (a === 'yes' && KG.wish.has(p.id)) KG.wish.toggle(p.id);
+    sw.seen.delete(p.id); sw.deck.unshift(p); deckRender();
+    V.toast(a === 'cart' ? '↩ חזרה (הפריט נשאר בסל)' : '↩ חזרה');
+  }
+  const swipePage = () => `<section class="page swipe-page">
+    <header class="sw-head"><div><h1>החלקה 🔥</h1><p class="muted">ימינה לשמור · שמאלה לדלג · למעלה לסל</p></div><a class="sw-saved" href="#/saved" aria-label="שמורים">❤️ <b id="sw-n">0</b></a></header>
+    <div class="chips-row sw-f" role="group" aria-label="סינון">${SW_F.map(([k, l]) => `<button class="chip ${k === sw.f ? 'on' : ''}" data-act="swf" data-f="${k}" aria-pressed="${k === sw.f}">${l}</button>`).join('')}</div>
+    <div class="deck" id="deck"></div>
+    <div class="sw-ctl" dir="ltr"><button class="no" data-act="swno" aria-label="דילוג">✕</button><button class="sm" data-act="swundo" aria-label="ביטול ההחלקה האחרונה">↩</button><button class="sm cart" data-act="swcart" aria-label="הוספה לסל">🛒</button><button class="yes" data-act="swyes" aria-label="שמירה">❤</button></div>
+    <p class="sw-tip muted">במקלדת: → לשמור · ← לדלג · ↑ לסל · Z לבטל</p>
+    <div class="sw-sheet" id="sw-sheet" hidden></div></section>`;
+
+  // drag the top card
+  let drag = null;
+  document.addEventListener('pointerdown', e => {
+    const c = e.target.closest('.swc[data-top]'); if (!c || c.dataset.out || e.target.closest('a, button') || e.button > 0) return;
+    drag = { c, x: e.clientX, y: e.clientY, dx: 0, dy: 0 }; c.setPointerCapture(e.pointerId); c.classList.add('drag');
+  });
+  document.addEventListener('pointermove', e => {
+    if (!drag) return;
+    drag.dx = e.clientX - drag.x; drag.dy = e.clientY - drag.y;
+    const { c, dx, dy } = drag, up = -dy > Math.abs(dx);
+    c.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx / 16}deg)`;
+    stamps(c, up ? 0 : dx / 90, up ? 0 : -dx / 90, up ? -dy / 90 : 0);
+  });
+  const endDrag = () => {
+    if (!drag) return; const { c, dx, dy } = drag; drag = null; c.classList.remove('drag');
+    if (-dy > 110 && -dy > Math.abs(dx)) swAct('cart'); else if (dx > 100) swAct('yes'); else if (dx < -100) swAct('no');
+    else { c.style.transform = ''; stamps(c, 0, 0, 0); }
+  };
+  document.addEventListener('pointerup', endDrag); document.addEventListener('pointercancel', endDrag);
+  document.addEventListener('keydown', e => {
+    if (KG.route().name !== 'swipe' || e.target.closest('input, textarea, select') || !$('#sw-sheet').hidden) return;
+    const k = { ArrowRight: 'yes', ArrowLeft: 'no', ArrowUp: 'cart' }[e.key];
+    if (k) { e.preventDefault(); swAct(k); } else if (e.key === 'z' || e.key === 'Z') swUndo();
+  });
+
+  function wall(l) {
+    const L = l === 'top' ? FEATURED.map(id => T[id]).filter(Boolean) : D.teams.filter(t => t.league === l).sort((a, b) => b.count - a.count);
+    return L.map(t => `<a class="tw" href="${link('team', [t.id])}" style="--c1:${t.c1};--c2:${t.c2}">${teamMark(t, 52)}<span>${esc(t.he)}</span></a>`).join('');
+  }
+  window.SHELL = {
+    home,
+    views: { swipe: swipePage },
+    after(r) {
+      $('#mnav').hidden = true;
+      clearInterval(st.timer); if (r.name === 'home') standsStart();
+      document.body.classList.toggle('on-swipe', r.name === 'swipe');
+      if (r.name === 'swipe') deckRender();
+      $$('.aud a, .mnav-aud a').forEach(x => x.classList.toggle('on', r.name === 'shop' && KG.audOf(r.q) === new URLSearchParams(x.hash.split('?')[1]).get('a')));
+    },
+  };
+
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-act]'); if (!el) return;
+    const a = el.dataset.act;
+    if (a === 'stab') { standsShow(ROT.indexOf(el.dataset.l)); standsTick(); }
+    if (a === 'ltab') { $$('button', el.parentElement).forEach(b => { b.classList.toggle('on', b === el); b.setAttribute('aria-selected', b === el); }); $('#teamwall').innerHTML = wall(el.dataset.l); }
+    if (a === 'roll') roll();
+    if (a === 'dicef') { dice.f = el.dataset.f; $$('[data-act="dicef"]').forEach(b => { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', b === el); }); roll(); }
+    if (a === 'swyes' || a === 'swno' || a === 'swcart') swAct(a.slice(2));
+    if (a === 'swundo') swUndo();
+    if (a === 'swf') { sw.f = el.dataset.f; sw.deck = []; sw.hist = []; $$('[data-act="swf"]').forEach(b => { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', b === el); }); deckRender(); }
+    if (a === 'swsize') { const p = sw.pending, ls = KG.LS.get('lastSize', {}); ls[p.a] = el.dataset.s; KG.LS.set('lastSize', ls); $('#sw-sheet').hidden = true; swCart(p); }
+    if (a === 'swsheetx') { $('#sw-sheet').hidden = true; V.toast('לא נוסף לסל'); }
+    if (a === 'menu') { $('#mnav').hidden = false; }
+    if (a === 'menuclose') { $('#mnav').hidden = true; }
+  });
+  $('#mnav').addEventListener('click', e => { if (e.target.tagName === 'A') $('#mnav').hidden = true; });
+  V.boot();
+})();
+</script>
+</body>
+</html>
