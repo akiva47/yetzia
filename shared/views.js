@@ -234,7 +234,7 @@
   function saved() {
     const L = wish.list().map(id => KG.byId[id]);
     return `<section class="page"><header class="page-head"><h1>השמורים שלי</h1><p class="muted">${L.length} חולצות</p></header>
-      ${L.length ? `<div class="center"><button class="btn ghost" data-act="shareWish">שליחת הרשימה בוואטסאפ (רמז ליום הולדת 😉)</button></div>` : ''}
+      ${L.length ? `<div class="center"><button class="btn ghost" data-act="shareWish">📲 שליחת הרשימה בוואטסאפ</button></div>` : ''}
       ${grid(L, { emptyText: 'עוד לא שמרתם חולצות. לחצו על הלב בכל חולצה כדי לשמור אותה כאן.' })}</section>`;
   }
 
@@ -400,6 +400,7 @@
   }
   function closeAll() {
     $$('.modal,.drawer').forEach(m => { m.classList.remove('in'); m.hidden = true; });
+    $('#rm-ask')?.remove();
     $('.scrim').hidden = true; document.body.classList.remove('locked');
     state.lastFocus?.focus?.();
   }
@@ -408,6 +409,21 @@
     clearTimeout(toast.t); toast.t = setTimeout(() => { t.classList.remove('in'); setTimeout(() => (t.hidden = true), 250); }, ms);
   }
   function openCart() { $('#cart-body').innerHTML = cartBody(); open('cart'); }
+  // Removing from the cart asks first, with an honest reason to keep it: the free shipping or the points they would lose.
+  function askRemove(key) {
+    const i = cart.items().find(x => x.key === key); if (!i) return;
+    const p = KG.byId[i.id], left = cart.count() - i.qty;
+    const why = left > 0 && left < PRICE.freeShipFrom && cart.shipping() === 0
+      ? `בלי החולצה הזאת <b>המשלוח כבר לא חינם</b> (${fmt(PRICE.shipping)}) 🚚`
+      : `החולצה הזאת שווה לכם <b>${KG.points.earn(KG.linePrice(p, i.opt) * i.qty)} נקודות יציע</b> ⭐`;
+    $('#rm-ask')?.remove();
+    $('#cart').insertAdjacentHTML('beforeend', `<div class="rm-ask" id="rm-ask" role="alertdialog" aria-modal="true" aria-labelledby="rm-h" aria-describedby="rm-why">
+      <img src="${img(p)}" alt="" width="76" height="76"><h3 id="rm-h">רגע, בטוחים? 🥺</h3>
+      <p><b>${esc(team(p).he)}</b> ${esc(KG.title(p))} כבר בסל שלכם.</p><p id="rm-why">${why}</p>
+      <div class="rm-btns"><button class="btn big keep" data-act="rmkeep">לא, משאירים בסל 💚</button><button class="btn big drop" data-act="rmyes" data-key="${esc(key)}">כן, להסיר</button></div></div>`);
+    requestAnimationFrame(() => $('#rm-ask')?.classList.add('in'));
+    $('#rm-ask .keep').focus();
+  }
   function refreshBadges() {
     $$('[data-cart-count]').forEach(e => { e.textContent = cart.count(); e.classList.toggle('has', cart.count() > 0); });
     $$('[data-wish-count]').forEach(e => { e.textContent = wish.list().length; e.classList.toggle('has', wish.list().length > 0); });
@@ -456,8 +472,10 @@
       case 'a11y': { const st = KG.a11y.get(); if (el.dataset.k === 'font') KG.a11y.set('font', Math.max(-1, Math.min(4, (st.font || 0) + +el.dataset.v))); else KG.a11y.set(el.dataset.k, !st[el.dataset.k]); break; }
       case 'a11yreset': KG.a11y.reset(); break;
       case 'more': { const n = +el.dataset.n + PAGE; const r = route(); const L = currentList(r); el.closest('.more-wrap').outerHTML = ''; $('#results').innerHTML = grid(L, { limit: n }); break; }
-      case 'qty': { const i = cart.items().find(x => x.key === el.dataset.key); cart.qty(el.dataset.key, i.qty + +el.dataset.d); break; }
-      case 'rm': cart.remove(el.dataset.key); toast('הוסר מהסל'); break;
+      case 'qty': { const i = cart.items().find(x => x.key === el.dataset.key); if (i.qty + +el.dataset.d <= 0) askRemove(i.key); else cart.qty(el.dataset.key, i.qty + +el.dataset.d); break; }
+      case 'rm': askRemove(el.dataset.key); break;
+      case 'rmkeep': $('#rm-ask')?.remove(); toast('💚 נשאר בסל'); break;
+      case 'rmyes': $('#rm-ask')?.remove(); cart.remove(el.dataset.key); toast('הוסר מהסל'); break;
       case 'fav': KG.fav.set(KG.fav.get() === id ? '' : id); render(); toast(KG.fav.get() ? '❤️ הדף הראשי יותאם לקבוצה שלך' : 'הוסר'); break;
       case 'shareWish': window.open('https://wa.me/?text=' + encodeURIComponent('רשימת המשאלות שלי מיציע 🎁\n' + wish.list().map(i => KG.byId[i].n + ' — ' + location.href.split('#')[0] + '#/p/' + i).join('\n')), '_blank', 'noopener'); break;
       // product page

@@ -110,6 +110,7 @@ body { background: radial-gradient(1200px 600px at 80% -10%, rgba(25, 227, 107, 
 .league-tabs button { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; font-weight: 700; font-size: .9rem; background: var(--card); }
 .league-tabs button img { width: 26px; height: 26px; object-fit: contain; background: #fff; border-radius: 50%; padding: 2px; }
 .league-tabs button.on { background: var(--fg); color: var(--bg); }
+.league-tabs button { flex: none; } /* never squeeze: on phones the names were cut off */
 
 /* israel */
 .israel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -131,6 +132,29 @@ body { background: radial-gradient(1200px 600px at 80% -10%, rgba(25, 227, 107, 
 .st-tabs button.on::after { content: ''; position: absolute; inset-inline-start: 0; bottom: 0; height: 3px; width: 100%; background: var(--acc); transform-origin: right; animation: stBar 12s linear; }
 .st-tabs.paused button.on::after, .a11y-motion .st-tabs button.on::after { animation: none; }
 @keyframes stBar { from { transform: scaleX(0); } }
+/* stands league picker: equal tiles, logo on top, name under it; the current league glows green */
+.st-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(96px, 1fr); gap: 10px; padding: 6px 2px 16px; scroll-snap-type: x mandatory; }
+.st-tabs button { flex-direction: column; justify-content: center; gap: 9px; min-height: 108px; padding: 14px 8px 12px; border-radius: 20px; white-space: normal; text-align: center; line-height: 1.15; font-size: .84rem; scroll-snap-align: center; transition: transform .2s var(--ease), border-color .2s, box-shadow .2s; }
+.st-tabs button img, .st-tabs .lg-ico { width: 46px; height: 46px; padding: 6px; background: #fff; border-radius: 50%; display: grid; place-items: center; font-size: 28px; line-height: 1; }
+.st-tabs button:hover { border-color: var(--acc); }
+.st-tabs button.on { background: linear-gradient(180deg, rgba(25, 227, 107, .16), var(--card) 70%); color: var(--fg); border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc), 0 10px 32px rgba(25, 227, 107, .28); transform: translateY(-3px); }
+.st-tabs button.on img, .st-tabs button.on .lg-ico { box-shadow: 0 0 0 3px var(--acc); }
+@media (max-width: 800px) { .st-tabs { mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent); } }
+.a11y-motion .st-tabs button { transition: none; transform: none; }
+
+/* cart: green button, and the "are you sure?" panel when removing a shirt */
+.icon-btn[data-act="opencart"] { background: var(--acc); color: var(--acc-fg); }
+.icon-btn[data-act="opencart"]:hover { background: #45f08a; }
+.icon-btn[data-act="opencart"] [data-cart-count] { background: #fff; color: var(--acc-fg); box-shadow: 0 0 0 2px var(--bg); }
+.rm-ask { position: absolute; inset: auto 0 0 0; z-index: 5; display: grid; justify-items: center; gap: 6px; text-align: center; padding: 22px 20px 24px; background: var(--card); border-top: 2px solid var(--acc); border-radius: 22px 22px 0 0; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .55); transform: translateY(100%); transition: transform .28s var(--ease); }
+.rm-ask.in { transform: none; }
+.rm-ask img { width: 76px; height: 76px; object-fit: contain; background: #fff; border-radius: 14px; }
+.rm-ask h3 { margin: 6px 0 0; font-family: var(--display); font-size: 1.5rem; }
+.rm-ask p { margin: 0; color: var(--muted); } .rm-ask p b { color: var(--fg); }
+.rm-btns { display: grid; gap: 10px; width: 100%; margin-top: 12px; }
+.rm-ask .keep { background: var(--acc); color: var(--acc-fg); border-color: var(--acc); }
+.rm-ask .drop { background: #000; color: #fff; border-color: var(--line); }
+.a11y-motion .rm-ask { transition: none; }
 
 /* dice: 3D cube that lands on the rolled face */
 .dice { display: grid; grid-template-columns: 240px 1fr; grid-template-areas: "stage txt" "res res"; gap: 18px 40px; align-items: center; padding: clamp(22px, 4vw, 44px); border-radius: 28px; border: 1px solid var(--line); background: radial-gradient(90% 90% at 15% 0%, rgba(25, 227, 107, .2), transparent 60%), linear-gradient(160deg, #0f1a15, #07090a); overflow: hidden; }
@@ -336,7 +360,7 @@ footer { margin-top: 100px; border-top: 1px solid var(--line); }
     <div class="sec" style="padding-top:40px">${rail('<span class="kicker">חדש באתר</span>עונת 26/27', fresh, '#/shop?sort=new')}</div>
 
     <section class="sec" id="stands"><div class="sec-head"><div><span class="kicker">🔄 הכי חמות בכל ליגה</span><h2 id="st-title"></h2></div><a class="btn ghost" id="st-all" href="#/shop"></a></div>
-      <div class="league-tabs st-tabs" role="tablist" aria-label="בחירת ליגה">${ROT.map(id => KG.leagues[id]).map(l => `<button role="tab" data-act="stab" data-l="${l.id}">${l.id !== 'nations' ? `<img src="${KG.leagueLogo(l)}" alt="" width="26" height="26" loading="lazy" onerror="this.remove()">` : '🌍 '}${esc(l.he)}</button>`).join('')}</div>
+      <div class="league-tabs st-tabs" role="tablist" aria-label="בחירת ליגה">${ROT.map(id => KG.leagues[id]).map(l => `<button role="tab" data-act="stab" data-l="${l.id}">${ICON[l.id] ? `<span class="lg-ico" aria-hidden="true">${ICON[l.id]}</span>` : `<img src="${KG.leagueLogo(l)}" alt="" width="26" height="26" loading="lazy" onerror="this.outerHTML='<span class=lg-ico aria-hidden=true>⚽</span>'">`}${esc(l.he)}</button>`).join('')}</div>
       <div class="israel st-grid" id="st-grid" aria-live="polite"></div></section>
 
     <section class="sec"><div class="dice">
@@ -359,6 +383,7 @@ footer { margin-top: 100px; border-top: 1px solid var(--line); }
   }
   const pips = n => { const m = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }[n]; return Array.from({ length: 9 }, (_, i) => `<i style="${m.includes(i) ? '' : 'visibility:hidden'}"></i>`).join(''); };
   // leagues the stands section cycles through; each visit starts on the next one
+  const ICON = { nations: '🌍', 'israeli-premier-league': '🇮🇱' }; // no logo file for these
   const ROT = ['premier-league', 'la-liga', 'serie-a', 'bundesliga', 'ligue-1', 'nations', 'israeli-premier-league'].filter(id => KG.leagues[id]);
   const st = { i: (KG.LS.get('standLeague', -1) + 1) % ROT.length, timer: 0, paused: false };
   KG.LS.set('standLeague', st.i);
@@ -367,6 +392,10 @@ footer { margin-top: 100px; border-top: 1px solid var(--line); }
     $('#st-title').textContent = l.he;
     $('#st-all').href = l.id === 'nations' ? '#/shop?g=nation' : link('shop', [], { l: l.id }); $('#st-all').textContent = `לכל ${l.id === 'nations' ? 'הנבחרות' : l.he} ←`;
     $$('[data-act="stab"]').forEach(b => { const on = b.dataset.l === l.id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    // keep the current league in view on phones (scrolls the row only, never the page)
+    const ob = $('[data-act="stab"].on'), row = ob?.parentElement;
+    // after layout, so it also works on the first render
+    if (row) requestAnimationFrame(() => { if (row.scrollWidth <= row.clientWidth) return; const a = ob.getBoundingClientRect(), r = row.getBoundingClientRect(); row.scrollBy({ left: a.left + a.width / 2 - (r.left + r.width / 2), behavior: row.dataset.seen ? 'smooth' : 'auto' }); row.dataset.seen = 1; });
     grid.innerHTML = D.teams.filter(t => t.league === l.id).sort((a, b) => b.count - a.count).slice(0, 4).map(t => {
       const p = KG.filter({ t: t.id, a: 'men', sort: 'pop' }).find(p => ['home', 'away', 'third'].includes(p.k)) || KG.filter({ t: t.id })[0];
       return `<a class="stand ${STANDS[t.id] ? '' : 'kit'}" href="${link('team', [t.id])}" style="--c1:${t.c1}"><img class="bg" src="${STANDS[t.id] ? KG.asset(STANDS[t.id]) : img(p)}" alt="" loading="lazy" width="600" height="800"><div>${teamMark(t, 44)}<span><b>${esc(t.he)}</b><small>${t.count} פריטים</small></span></div></a>`;
