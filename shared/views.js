@@ -474,7 +474,7 @@
       case 'more': { const n = +el.dataset.n + PAGE; const r = route(); const L = currentList(r); el.closest('.more-wrap').outerHTML = ''; $('#results').innerHTML = grid(L, { limit: n }); break; }
       case 'qty': { const i = cart.items().find(x => x.key === el.dataset.key); if (i.qty + +el.dataset.d <= 0) askRemove(i.key); else cart.qty(el.dataset.key, i.qty + +el.dataset.d); break; }
       case 'rm': askRemove(el.dataset.key); break;
-      case 'rmkeep': $('#rm-ask')?.remove(); toast('💚 נשאר בסל'); break;
+      case 'rmkeep': $('#rm-ask')?.remove(); break;
       case 'rmyes': $('#rm-ask')?.remove(); cart.remove(el.dataset.key); toast('הוסר מהסל'); break;
       case 'fav': KG.fav.set(KG.fav.get() === id ? '' : id); render(); toast(KG.fav.get() ? '❤️ הדף הראשי יותאם לקבוצה שלך' : 'הוסר'); break;
       case 'shareWish': window.open('https://wa.me/?text=' + encodeURIComponent('רשימת המשאלות שלי מיציע 🎁\n' + wish.list().map(i => KG.byId[i].n + ' — ' + location.href.split('#')[0] + '#/p/' + i).join('\n')), '_blank', 'noopener'); break;
